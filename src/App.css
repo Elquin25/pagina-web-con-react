@@ -1,0 +1,106 @@
+/* Estilos específicos para App.jsx */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  position: relative;
+}
+
+/* Animaciones de entrada para el contenido principal */
+.main-content > * {
+  animation: fadeInUp 1s ease-out;
+}
+
+/* Estilos para el navbar sticky */
+.navbar-sticky {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1030;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Espaciado para compensar navbar sticky */
+.navbar-spacer {
+  height: 70px; /* Altura aproximada del navbar */
+}
+
+/* Estilos para modo oscuro (preparado para toggle) */
+.dark-mode {
+  --primary-gradient: linear-gradient(135deg, #2d1b69 0%, #11998e 100%);
+  --secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --accent-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --dark-bg: #0f0f23;
+  --light-bg: #1a1a2e;
+  --text-dark: #ffffff;
+  --text-light: #000000;
+}
+
+.dark-mode body {
+  background: var(--dark-bg);
+  color: var(--text-light);
+}
+
+.dark-mode .card {
+  background: var(--light-bg);
+  color: var(--text-light);
+}
+
+/* Animaciones adicionales */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in-bottom {
+  animation: slideInFromBottom 1s ease-out;
+}
+
+/* Estilos para scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Estilos para loading states */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Estilos para elementos interactivos */
+.interactive-element {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.interactive-element:hover {
+  transform: scale(1.05);
+}
+
+/* Media queries para App.css */
+@media (max-width: 768px) {
+  .navbar-spacer {
+    height: 60px;
+  }
+}
